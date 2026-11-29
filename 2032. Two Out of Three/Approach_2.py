@@ -11,20 +11,14 @@ class Solution(object):
         for i in nums1:
             if i not in dic:
                 dic[i] = 1
-        visited = []
-        for i in nums2:
+        for i in set(nums2):
             if i not in dic :
                 dic[i] = 1
-                visited.append(i)
-                print(visited)
-            elif i not in visited:
+            else:
                 dic[i] = 2
-        visited = []
-        for i in nums3:
-            visited = []
-            if i in dic and i not in visited:
+        for i in set(nums3):
+            if i in dic:
                 dic[i] += 1
-                visited.append(i)
         
         for i in dic:
             if dic[i] >= 2:
